@@ -1,0 +1,39 @@
+import { Prisma } from "@prisma/client";
+
+export type FieldType = "text" | "email" | "number" | "select" | "textarea";
+
+export type FieldConfig = {
+  name: string;
+  label: string;
+  type: FieldType;
+  required: boolean;
+  options?: string[];
+};
+
+export type ClientWorkflowConfig = {
+  clientId: string;
+  clientName: string;
+  workflowName: string;
+  enabledModules: string[];
+  fields: FieldConfig[];
+};
+
+export type ClientParams = {
+  clientId: string;
+};
+
+export type ValidationResult = {
+  isValid: boolean;
+  errors: string[];
+};
+
+export type CreateSubmissionInput = {
+  clientId: string;
+  workflow: string;
+  data: Prisma.InputJsonValue;
+  status?: string;
+};
+
+export type AppError = Error & {
+    statusCode: number;
+};
