@@ -37,3 +37,27 @@ export type CreateSubmissionInput = {
 export type AppError = Error & {
     statusCode: number;
 };
+
+export type AssistantDecisionReportRequest = {
+  clientId: string;
+};
+
+export type RiskLevel = "low" | "medium" | "high";
+
+export type WorkflowDecisionReport = {
+  title: string;
+  healthScore: number;
+  riskLevel: RiskLevel;
+  summary: string;
+  detectedSignals: string[];
+  recommendedActions: string[];
+  automationOpportunities: string[];
+  metadata: {
+    clientId: string;
+    workflowName: string;
+    totalSubmissions: number;
+    requiredFields: number;
+    optionalFields: number;
+    generatedAt: string;
+  };
+};

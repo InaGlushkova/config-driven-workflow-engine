@@ -1,8 +1,4 @@
-import type { Submission } from "../types";
-
-type SubmissionsListProps = {
-  submissions: Submission[];
-};
+import type { SubmissionsListProps } from "../types";
 
 export function SubmissionsList({ submissions }: SubmissionsListProps) {
   return (

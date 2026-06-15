@@ -1,11 +1,7 @@
 import { useState, useEffect } from "react";
 import type { SyntheticEvent } from "react";
-import type { ClientWorkflowConfig, SubmissionPayload } from "../types";
+import type { DynamicFormProps, SubmissionPayload } from "../types";
 
-type DynamicFormProps = {
-  config: ClientWorkflowConfig;
-  onSubmit: (data: SubmissionPayload) => Promise<void>;
-};
 
 export function DynamicForm({ config, onSubmit }: DynamicFormProps) {
   const [formData, setFormData] = useState<SubmissionPayload>({});

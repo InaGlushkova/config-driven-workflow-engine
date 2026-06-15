@@ -1,10 +1,5 @@
-import type { ClientSummary } from "../types";
+import type { ClientSelectorProps } from "../types";
 
-type ClientSelectorProps = {
-  clients: ClientSummary[];
-  selectedClientId: string;
-  onSelectClient: (clientId: string) => void;
-};
 
 export function ClientSelector({
   clients,

@@ -2,6 +2,7 @@ import { ClientSelector } from "./components/ClientSelector";
 import { DynamicForm } from "./components/DynamicForm";
 import { SubmissionsList } from "./components/SubmissionsList";
 import { useWorkflowDashboard } from "./hooks/useWorkflowDashboard";
+import { WorkflowAssistant } from "./components/workflow-assistant/WorkflowAssistant";
 
 function App() {
   const {
@@ -117,7 +118,12 @@ function App() {
 
             {selectedConfig && (
               <div className="grid gap-5 xl:grid-cols-[1fr_420px]">
-                <DynamicForm config={selectedConfig} onSubmit={submitWorkflow} />
+                <div className="space-y-5">
+                  <DynamicForm config={selectedConfig} onSubmit={submitWorkflow} />
+
+                  <WorkflowAssistant clientId={selectedConfig.clientId} />
+                </div>
+
                 <SubmissionsList submissions={submissions} />
               </div>
             )}

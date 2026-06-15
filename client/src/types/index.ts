@@ -54,3 +54,45 @@ export type FeedbackMessage = {
   type: FeedbackType;
   message: string;
 } | null;
+
+export type RiskLevel = "low" | "medium" | "high";
+
+export type RiskBadgeProps = {
+  riskLevel: RiskLevel;
+};
+
+export type WorkflowDecisionReport = {
+  title: string;
+  healthScore: number;
+  riskLevel: RiskLevel;
+  summary: string;
+  detectedSignals: string[];
+  recommendedActions: string[];
+  automationOpportunities: string[];
+  metadata: {
+    clientId: string;
+    workflowName: string;
+    totalSubmissions: number;
+    requiredFields: number;
+    optionalFields: number;
+    generatedAt: string;
+  };
+};
+
+export type MetricCardProps = {
+  label: string;
+  value: string;
+};
+
+export type ReportSectionProps = {
+  title: string;
+  items: string[];
+};
+
+export type WorkflowAssistantProps = {
+  clientId: string;
+};
+
+export type SubmissionsListProps = {
+  submissions: Submission[];
+};
